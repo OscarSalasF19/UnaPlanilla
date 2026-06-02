@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXCheckbox?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Accordion?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox fx:id="root" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="646.0" prefWidth="800.0" styleClass="jfx-panel-fondo" stylesheets="@lab_Style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.unaplanilla.controller.TiposPlanillaController">
+   <children>
+      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="36.0" prefWidth="800.0" styleClass="jfx-titulo" text="Control Tipos Planilla" />
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="10.0" styleClass="jfx-panel-fondo-info" VBox.vgrow="ALWAYS">
+         <children>
+            <Label maxWidth="1.7976931348623157E308" prefHeight="49.0" prefWidth="28.0" text="Tipo Planilla" />
+            <HBox maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="55.0" prefWidth="800.0">
+               <children>
+                  <HBox alignment="BOTTOM_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <MFXTextField fx:id="txfId" floatingText="Id" onKeyPressed="#onKeyPressedTxfId" prefHeight="50.0" prefWidth="200.0" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <MFXCheckbox fx:id="chkActivo" styleClass="jfx-chk-box" text="Activo" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <MFXTextField fx:id="txfCodigo" floatMode="BORDER" floatingText="codigo" prefWidth="200.0" />
+            <MFXTextField fx:id="txfDescripcion" floatMode="BORDER" floatingText="Descripcion" maxWidth="1.7976931348623157E308" />
+            <MFXTextField fx:id="txfPlanillasXMes" floatMode="BORDER" floatingText="Panillas x mes" prefWidth="200.0" />
+            <Accordion maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+              <panes>
+                <TitledPane animated="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" styleClass="jfx-title-pane" text="Inclusion Empleados">
+                  <content>
+                        <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="720.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="59.0" prefWidth="718.0" spacing="10.0">
+                                 <children>
+                                    <MFXTextField fx:id="txfIdEmpleado" floatMode="BORDER" floatingText="Id" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#onKeyPressedEmpleadoId" prefHeight="40.0" prefWidth="156.0">
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font></MFXTextField>
+                                    <MFXTextField fx:id="TxfNombreEmpleado" allowEdit="false" floatMode="BORDER" floatingText="Nombre" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="458.0" HBox.hgrow="ALWAYS">
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font></MFXTextField>
+                                    <MFXButton contentDisplay="GRAPHIC_ONLY" minHeight="-Infinity" minWidth="-Infinity" onAction="#onActionBtnAñadirEmpleado" prefHeight="40.0" prefWidth="61.0" styleClass="jfx-button-clear">
+                                       <graphic>
+                                          <ImageView fitHeight="41.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true" />
+                                       </graphic>
+                                    </MFXButton>
+                                 </children>
+                              </HBox>
+                              <Label alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="27.0" prefWidth="718.0" text="Lista de empleados" />
+                              <TableView fx:id="tbvEmpleados" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="tbcIdEmpleado" prefWidth="83.99996626377106" text="Id" />
+                                  <TableColumn fx:id="tbcNombre" minWidth="0.0" prefWidth="514.3999481201172" text="Nombre" />
+                                    <TableColumn fx:id="tbcEliminar" prefWidth="119.20001220703125" text="Eliminar" />
+                                </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                  </content>
+                </TitledPane>
+              </panes>
+            </Accordion>
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="71.0" prefWidth="779.0" spacing="20.0">
+         <children>
+            <MFXButton onAction="#onActionBtnGuardar" prefHeight="20.0" prefWidth="150.0" styleClass="jfx-button-accept-save" text="Guardar">
+               <graphic>
+                  <ImageView fitHeight="43.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic></MFXButton>
+            <MFXButton onAction="#onActionBtnBorrar" prefHeight="20.0" prefWidth="150.0" styleClass="jfx-button-delete" text="Borrar">
+               <graphic>
+                  <ImageView fitHeight="43.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
+            </MFXButton>
+            <MFXButton onAction="#onActionBtnLimpiar" prefHeight="20.0" prefWidth="150.0" styleClass="jfx-button-clear" text="Limpiar">
+               <graphic>
+                  <ImageView fitHeight="43.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
+            </MFXButton>
+            <MFXButton onAction="#onActionBtnCargar" prefHeight="20.0" prefWidth="150.0" styleClass="jfx-button-load" text="Cargar">
+               <graphic>
+                  <ImageView fitHeight="43.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
+            </MFXButton>
+         </children>
+      </HBox>
+   </children>
+</VBox>

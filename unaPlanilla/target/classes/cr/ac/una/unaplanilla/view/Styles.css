@@ -1,0 +1,204 @@
+/*
+ * Empty Stylesheet file.
+ */
+/*general*/
+*{
+    -fx-base-color-focus: #09b6bc;
+    -fx-base-color-unfocus: #4d4d4d;
+    -fx-base-color-etiquetas: #4d4d4d;
+    -fx-base-color-titulos: #51b6cd;
+    -fx-base-color-texto: #000000;
+    -fx-base-color-error: #d34336;
+    -fx-base-color-id: #00c853;
+    -mfx-main:-fx-base-color-focus;
+    -mfx-purple: -fx-base-color-focus;
+}
+
+.mfx-text-field{
+    -mfx-float-mode: BORDER;
+    -fx-font-size:14px;
+    -fx-pref-height: 40px;
+    -fx-min-height: 40px;
+    -fx-max-height: 40px;
+    -fx-alignment: TOP_LEFT;
+    -fx-text-fill: -fx-base-color-texto;
+    -fx-prompt-text-fill: -fx-base-color-etiquetas;
+}
+.mfx-text-field .text-field {
+    /* Selected text highlight */
+    -fx-highlight-fill: -fx-base-color-titulos;
+}
+
+.mfx-button{
+    -mfx-button-type: RAISED;
+    -fx-opacity: 0.8;
+    -fx-content-display: LEFT;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment:center-left;
+}
+
+.mfx-button .mfx-ripple-generator{
+    -mfx-ripple-color:white;
+}
+
+.button:hover{
+    -fx-background-color:#ff6d00;
+}
+.mfx-checkbox {
+    -fx-font-size: 14.0px;
+    -fx-pref-height: 26px;
+    -fx-min-height: 26px;
+    -fx-max-height: 26px;
+    -fx-text-fill: -fx-base-color-etiquetas;
+    -mfx-main: -fx-base-color-focus;
+    -mfx-secondary: -fx-base-color-unfocus;
+}
+.mfx-radio-button{
+    -fx-font-size: 14.0px;
+    -fx-pref-height: 26px;
+    -fx-min-height: 26px;
+    -fx-max-height: 26px;
+    -fx-text-fill: -fx-base-color-etiquetas;
+    -mfx-main: -fx-base-color-focus;
+    -mfx-secondary: -fx-base-color-unfocus;
+}
+
+.mfx-date-picker{
+    -fx-font-size: 14.0px;
+    -fx-pref-height: 40px;
+    -fx-min-height: 40px;
+    -fx-max-height: 40px;
+}
+
+.mfx-date-cell:current {
+    -fx-text-fill: -fx-base-color-focus;
+}
+
+.mfx-date-cell:selected {
+    -fx-background-color: -fx-base-color-focus;
+}
+
+.separator{
+    -fx-background-color: -fx-base-color-focus;
+}
+
+/*botones*/
+.jfx-btn-nuevo,.jfx-btn-nuevo:armed,.jfx-btn-nuevo:focused {
+    -fx-background-color: #2196f3;
+}
+.jfx-btn-nuevo > ImageView{
+    -fx-image: url("../resource/Agregar-48.png");
+}
+
+.jfx-btn-buscar, .jfx-btn-buscar:armed,.jfx-btn-buscar:focused {
+    -fx-background-color: #09b6bc;
+}
+.jfx-btn-buscar > ImageView{
+    -fx-image: url("../resource/Guardar-48.png");
+}
+
+.jfx-btn-eliminar, .jfx-btn-eliminar:armed,.jfx-btn-eliminar:focused {
+    -fx-background-color: #d34336;
+}
+.jfx-btn-eliminar > ImageView{
+    -fx-image: url("../resource/Eliminar-48.png");
+}
+
+.jfx-btn-guardar, .jfx-btn-guardar:armed,.jfx-btn-guardar:focused {
+    -fx-background-color: #00c853;
+}
+.jfx-btn-guardar > ImageView{
+    -fx-image: url("../resource/Guardar-48.png");
+}
+
+.jfx-btn-aceptar, .jfx-btn-aceptar:armed, .jfx-btn-aceptar:focused{
+    -fx-background-color: #51b6cd
+}
+
+.jfx-btn-cancelar, .jfx-btn-cancelar:armed, .jfx-btn-cancelar:focused{
+    -fx-background-color: #51b6cd
+}
+.jfx-btn-tiposPlanilla, .jfx-btn-tiposPlanilla:armed, .jfx-btn-tiposPlanilla:focused{
+    -fx-background-color: #2196f3
+}
+.jfx-btn-empleados, .jfx-btn-empleados:armed, .jfx-btn-empleados:focused{
+    -fx-background-color: #2196f3
+}
+
+.jfx-btn-cerrarSesion, .jfx-btn-cerrarSesion:armed, .jfx-btn-cerrarSesion:focused{
+    -fx-background-color: #00c853
+}
+.jfx-btn-salir, .jfx-btn-salir:armed, .jfx-btn-salir:focused{
+    -fx-background-color: #00c853
+}
+
+.jfx-btn-home{
+    -fx-padding: 0px;
+    -fx-content-display: graphic-only;
+    
+}
+.jfx-btn-home > ImageView{
+    -fx-image:url(../resource/Casa-48.png);    
+}
+
+
+
+/*paneles*/
+
+.jfx-panel-fondo{
+    -fx-background-color: #2196f3;
+    -fx-opacity: 0.8;
+
+}
+
+.jfx-panel-fondo > VBox{
+    -fx-background-color: white;
+    -fx-border-color: #97a692;
+    -fx-border-width: 10px;
+
+}
+
+.jfx-contenedor-principal{
+    -fx-background-color: white;
+    -fx-border-radius: 0px;
+    -fx-padding: 25 15 15 15;
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.15), 10.0, 0.7, 0.0,1.5);
+}
+
+.jfx-login-user-image{
+    -fx-image: url("../resource/Usuario-48.png");
+}
+.jfx-login-password-image{
+    -fx-image: url("../resource/Contraseña-48.png");
+}
+.jfx-login-image{
+    -fx-image: url("../resource/user.png");
+}
+
+.jfx-login-panel{
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.50), 10.0, 0.8, 0.0,2.8);
+    -fx-border-color: black;
+    -fx-border-width: 0px;
+}
+
+.jfx-principal-user-box{
+    -fx-effect: dropshadow(gaussian, rgb(0.0, 0.0, 0.0, 0.50), 10.0, 0.4, 0.0,0.5);
+    -fx-background-color: white;
+}
+
+/*etiquetas*/
+
+.jfx-titulo-label{
+    -fx-font-size: 24px;
+    -fx-padding: 5 0 5 0;
+    -fx-text-fill: -fx-base-color-titulos;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgb(0, 0, 0, 0.6), 2, 0.0,1,2);
+}
+
+
+
+

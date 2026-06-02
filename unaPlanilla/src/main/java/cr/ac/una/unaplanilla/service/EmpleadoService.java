@@ -1,0 +1,110 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package cr.ac.una.unaplanilla.service;
+
+import cr.ac.una.unaplanilla.model.Empleado;
+import cr.ac.una.unaplanilla.model.EmpleadoDto;
+import cr.ac.una.unaplanilla.util.Respuesta;
+import cr.ac.una.unaplanilla.util.EntityManagerHelper;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
+import jakarta.persistence.TypedQuery;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ *
+ * @author Oscar
+ */
+public class EmpleadoService {
+
+    private EntityManager em = EntityManagerHelper.getInstance().getManager();
+    private EntityTransaction et;
+
+    public Respuesta getEmpleado(Long id) {
+        try {
+            TypedQuery<Empleado> qryEmpleado = em.createNamedQuery("Empleado.findById", Empleado.class);
+            qryEmpleado.setParameter("id", id);
+            EmpleadoDto empleadoDto = new EmpleadoDto(qryEmpleado.getSingleResult());
+            return new Respuesta(true, "", "", "Empleado", empleadoDto);
+        } catch (NoResultException ex) {
+            return new Respuesta(false, "No existe un empleado con el id ingresado.", "getEmpleado NoResultException");
+        } catch (NonUniqueResultException ex) {
+            Logger.getLogger(EmpleadoService.class.getName()).log(Level.SEVERE, "Ocurrio un error al consultar el empleado.", ex);
+            return new Respuesta(false, "Ocurrio un error al consultar el empleado.", "getEmpleado NonUniqueResultException");
+        } catch (Exception ex) {
+            Logger.getLogger(EmpleadoService.class.getName()).log(Level.SEVERE, "Error obteniendo el empleado [" + id + "]", ex);
+            return new Respuesta(false, "Error obteniendo el empleado.", "getEmpleado " + ex.getMessage());
+        }
+    }
+
+    public Respuesta guardarEmpleado(EmpleadoDto empleadoDto) {
+        try {
+            et = em.getTransaction();
+            et.begin();
+            Empleado empleado;
+            if (empleadoDto.getId() != null && empleadoDto.getId() > 0) {
+                empleado = em.find(Empleado.class, empleadoDto.getId());
+                if (empleado == null) {
+                    return new Respuesta(false, "No se encontro un empleado a modificar.", "Guardar empleado NoResultException");
+                }
+                empleado.actualizar(empleadoDto);
+                empleado = em.merge(empleado);
+            } else {
+                empleado = new Empleado(empleadoDto);
+                em.persist(empleado);
+            }
+            et.commit();
+            return new Respuesta(true, "", "", "Empleado", new EmpleadoDto(empleado));
+        } catch (Exception ex) {
+            Logger.getLogger(EmpleadoService.class.getName()).log(Level.SEVERE, "Error guardando el empleado", ex);
+            return new Respuesta(false, "Error guardando el empleado.", "getEmpleado " + ex.getMessage());
+        }
+    }
+
+    public Respuesta eliminarEmpleado(Long id) {
+        try {
+            et = em.getTransaction();
+            et.begin();
+            Empleado empleado;
+            if (id != null && id > 0) {
+                empleado = em.find(Empleado.class, id);
+                if (empleado == null) {
+                    return new Respuesta(false, "No se encontro un empleado a eliminar.", "EliminarEmpleado NoResultException");
+                }
+                em.remove(empleado);
+            } else {
+                return new Respuesta(false, "Favor consultar el empleado a eliminar.", "EliminarEmpleado NoResultException");
+
+            }
+            et.commit();
+            return new Respuesta(true, "", "", "Empleado", new EmpleadoDto(empleado));
+        } catch (Exception ex) {
+            Logger.getLogger(EmpleadoService.class.getName()).log(Level.SEVERE, "Error eliminando el empleado", ex);
+            return new Respuesta(false, "Error eliminando el empleado.", "getEmpleado " + ex.getMessage());
+        }
+    }
+
+    public Respuesta getUsuario(String usuario, String clave) {
+        try {
+            TypedQuery<Empleado> qryEmpleado = em.createNamedQuery("Empleado.findByUsername", Empleado.class);
+            qryEmpleado.setParameter("usuario", usuario);
+            qryEmpleado.setParameter("clave", clave);
+            EmpleadoDto empleadoDto = new EmpleadoDto(qryEmpleado.getSingleResult());
+            return new Respuesta(true, "", "", "Empleado", empleadoDto);
+        } catch (NoResultException ex) {
+            return new Respuesta(false, "Usuario o contraseña incorrecta", "getEmpleado NoResultException");
+        } catch (NonUniqueResultException ex) {
+            Logger.getLogger(EmpleadoService.class.getName()).log(Level.SEVERE, "Ocurrio un error al consultar el empleado.", ex);
+            return new Respuesta(false, "Ocurrio un error al consultar el empleado.", "getEmpleado NonUniqueResultException");
+        } catch (Exception ex) {
+            Logger.getLogger(EmpleadoService.class.getName()).log(Level.SEVERE, "Error obteniendo el empleado [" + usuario + "]", ex);
+            return new Respuesta(false, "Error obteniendo el empleado.", "getEmpleado " + ex.getMessage());
+        }
+    }
+
+}

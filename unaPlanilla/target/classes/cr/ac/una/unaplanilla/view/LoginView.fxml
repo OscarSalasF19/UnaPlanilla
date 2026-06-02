@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXPasswordField?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="root" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="574.0" prefWidth="830.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.unaplanilla.controller.LoginController">
+   <children>
+      <ImageView fx:id="imgvFondo" fitHeight="496.0" fitWidth="778.0" pickOnBounds="true">
+         <image>
+            <Image url="@../resource/FondoInicioRojo.png" />
+         </image>
+      </ImageView>
+      <VBox prefHeight="310.0" prefWidth="465.0" style="-fx-background-color: white;" styleClass="jfx-login-panel">
+         <StackPane.margin>
+            <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+         </StackPane.margin>
+         <children>
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+               <children>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="jfx-login-image" />
+               </children>
+            </HBox>
+            <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+               <children>
+                  <ImageView fitHeight="55.0" fitWidth="62.0" pickOnBounds="true" preserveRatio="true" styleClass="jfx-login-user-image" />
+                  <MFXTextField fx:id="txfUsuario" floatMode="BORDER" floatingText="usuario" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" onKeyPressed="#onKeyPressedTxfUser" prefHeight="60.0" HBox.hgrow="ALWAYS" />
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+            </HBox>
+            <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="55.0" fitWidth="62.0" pickOnBounds="true" preserveRatio="true" styleClass="jfx-login-password-image" />
+                  <MFXPasswordField fx:id="pswClave" floatMode="BORDER" floatingText="contraseña" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" onKeyPressed="#onKeyPressedPswClave" prefHeight="60.0" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+               <children>
+                  <MFXButton maxHeight="-Infinity" onAction="#onActionBtnAceptar" prefHeight="60.0" prefWidth="100.0" styleClass="jfx-btn-aceptar" text="aceptar" HBox.hgrow="ALWAYS" />
+                  <MFXButton fx:id="btnCancelar" maxHeight="-Infinity" onAction="#onActionBtnCancelar" prefHeight="60.0" prefWidth="100.0" styleClass="jfx-btn-cancelar" text="cancelar" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

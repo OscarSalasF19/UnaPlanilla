@@ -35,6 +35,8 @@ public class PrincipalController extends Controller implements Initializable {
     private Label txtUser;
     
     private EmpleadoDto empleado;
+    @FXML
+    private Label txtEmpleadoNombre;
 
     /**
      * Initializes the controller class.
@@ -46,6 +48,7 @@ public class PrincipalController extends Controller implements Initializable {
         imgHome.fitWidthProperty().bind(btnHome.widthProperty());
         empleado = (EmpleadoDto) AppContext.getInstance().get("UsuarioActual");
         txtUser.setText(empleado.getUsuario());
+        txtEmpleadoNombre.setText(empleado.getNombre() + " " + empleado.getPrimerApellido());
     }    
 
     @Override

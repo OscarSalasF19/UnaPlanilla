@@ -32,7 +32,8 @@ import java.util.List;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "TipoPlanilla.findAll", query = "SELECT t FROM TipoPlanilla t"),
-    @NamedQuery(name = "TipoPlanilla.findById", query = "SELECT t FROM TipoPlanilla t WHERE t.id = :id")
+    @NamedQuery(name = "TipoPlanilla.findById", query = "SELECT t FROM TipoPlanilla t WHERE t.id = :id"),
+    @NamedQuery(name = "TipoPlanilla.findByFilters", query = "SELECT DISTINCT t FROM TipoPlanilla t JOIN t.empleados e WHERE t.codigo LIKE :codigo AND t.descripcion LIKE :descripcion AND e.nombre LIKE :nombreEmpleado")
     })
 public class TipoPlanilla implements Serializable {
 

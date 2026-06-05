@@ -14,6 +14,7 @@ cr\ac\una\unaplanilla\controller\LoginController.class
 cr\ac\una\unaplanilla\service\TipoPlanillaService.class
 cr\ac\una\unaplanilla\util\EntityManagerHelper.class
 cr\ac\una\unaplanilla\controller\EmpleadoController.class
+cr\ac\una\unaplanilla\controller\PantallaBusquedaController.class
 cr\ac\una\unaplanilla\util\Formato.class
 cr\ac\una\unaplanilla\controller\PrincipalController.class
 cr\ac\una\unaplanilla\model\TipoPlanilla.class

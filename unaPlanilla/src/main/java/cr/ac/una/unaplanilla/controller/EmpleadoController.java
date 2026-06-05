@@ -136,7 +136,7 @@ public class EmpleadoController extends Controller implements Initializable {
                 }
                 if (newVal != null) {
                     if (newVal.getIdProperty().get() != null && !newVal.getIdProperty().get().isBlank()) {
-                        txfId.textProperty().bind(newVal.getIdProperty());
+                        txfId.textProperty().bindBidirectional(newVal.getIdProperty());
 
                     }
                     txfNombre.textProperty().bindBidirectional(newVal.getNombreProperty());

@@ -8,7 +8,9 @@ import cr.ac.una.unaplanilla.model.EmpleadoDto;
 import cr.ac.una.unaplanilla.model.TiposPlanillaDto;
 import cr.ac.una.unaplanilla.service.EmpleadoService;
 import cr.ac.una.unaplanilla.service.TipoPlanillaService;
+import cr.ac.una.unaplanilla.util.AppContext;
 import cr.ac.una.unaplanilla.util.BindingUtils;
+import cr.ac.una.unaplanilla.util.FlowController;
 import cr.ac.una.unaplanilla.util.Formato;
 import cr.ac.una.unaplanilla.util.Mensaje;
 import cr.ac.una.unaplanilla.util.Respuesta;
@@ -97,14 +99,14 @@ public class TiposPlanillaController extends Controller implements Initializable
         bindEmpleado();
         cargarValoresDefecto();
         indicarRequeridos();
-        
+
         tbcIdEmpleado.setCellValueFactory(cd -> cd.getValue().getIdProperty());
         tbcNombre.setCellValueFactory(cd -> cd.getValue().getNombreProperty());
         tbcEliminar.setCellValueFactory(cd -> new SimpleBooleanProperty(cd.getValue() != null));
-        
+
         tbcEliminar.setCellFactory(p -> new ButtonCell());
         tbvEmpleados.getSelectionModel().selectedItemProperty().addListener((ov, oldValue, newValue) -> {
-            if(newValue != null){
+            if (newValue != null) {
                 this.empleado = newValue;
                 this.empleadoProperty.setValue(this.empleado);
             }
@@ -191,6 +193,13 @@ public class TiposPlanillaController extends Controller implements Initializable
 
     @FXML
     private void onActionBtnCargar(ActionEvent event) {
+        String value = "TipoPlanilla";
+        AppContext.getInstance().set("vistaOrigen", value);
+        FlowController.getInstance().goViewInWindowModal("pantallaBusqueda", getStage(), Boolean.TRUE);
+        Long idPlanilla = (Long) AppContext.getInstance().get("idPlanilla");
+        if (idPlanilla != null) {
+            cargarPlanilla(idPlanilla);
+        }
 
     }
 
@@ -341,11 +350,9 @@ public class TiposPlanillaController extends Controller implements Initializable
 
         }
     }
-    
-    
-    
-    
-    private class ButtonCell extends TableCell<EmpleadoDto, Boolean>{
+
+    private class ButtonCell extends TableCell<EmpleadoDto, Boolean> {
+
         final Button cellButton = new Button();
 
         public ButtonCell() {
@@ -362,10 +369,10 @@ public class TiposPlanillaController extends Controller implements Initializable
         @Override
         protected void updateItem(Boolean t, boolean empty) {
             super.updateItem(t, empty);
-            if(!empty){
+            if (!empty) {
                 setGraphic(cellButton);
             }
         }
-        
+
     }
 }

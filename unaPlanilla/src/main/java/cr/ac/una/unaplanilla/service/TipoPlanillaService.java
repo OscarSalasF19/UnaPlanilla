@@ -15,6 +15,8 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.NonUniqueResultException;
 import jakarta.persistence.TypedQuery;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -108,6 +110,30 @@ public class TipoPlanillaService {
         } catch (Exception ex) {
             Logger.getLogger(TipoPlanillaService.class.getName()).log(Level.SEVERE, "Error eliminando la planilla", ex);
             return new Respuesta(false, "Error eliminando la planilla.", "eliminarPlanilla " + ex.getMessage());
+        }
+    }
+    
+    public Respuesta getPlanillasFiltro(String codigo, String descripcion, String nombreEmpleado) {
+        try {
+            TypedQuery<TipoPlanilla> qryPlanilla = em.createNamedQuery("TipoPlanilla.findByFilters", TipoPlanilla.class);
+            qryPlanilla.setParameter("codigo", "%" + codigo + "%");
+            qryPlanilla.setParameter("descripcion", "%" + descripcion + "%");
+            qryPlanilla.setParameter("nombreEmpleado", "%" + nombreEmpleado + "%");
+            
+            List<TipoPlanilla> planillas = qryPlanilla.getResultList();
+            
+            ArrayList<TiposPlanillaDto> planillasDto = new ArrayList<>();
+            
+            for (TipoPlanilla planilla: planillas) {
+                TiposPlanillaDto planillaDto = new TiposPlanillaDto(planilla);
+                planillasDto.add(planillaDto);
+            }
+            return new Respuesta(true, "", "", "TipoPlanilla", planillasDto);
+        } catch (NoResultException ex) {
+            return new Respuesta(false, "No existe una planilla con estos parametros.", "getPlanilla NoResultException");
+        } catch (Exception ex) {
+            Logger.getLogger(TipoPlanillaService.class.getName()).log(Level.SEVERE, "Error obteniendo las planilla [" + codigo + "]", ex);
+            return new Respuesta(false, "Error obteniendo las planilla.", "getPlanilla " + ex.getMessage());
         }
     }
 }

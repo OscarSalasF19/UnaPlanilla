@@ -49,7 +49,12 @@
                               <Image url="@../resource/user.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="txtUser" maxWidth="1.7976931348623157E308" prefHeight="44.0" prefWidth="97.0" text="Label" HBox.hgrow="ALWAYS" />
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="txtUser" maxWidth="1.7976931348623157E308" prefHeight="44.0" prefWidth="97.0" text="Label" />
+                              <Label fx:id="txtEmpleadoNombre" maxWidth="1.7976931348623157E308" prefHeight="44.0" prefWidth="97.0" text="Label" />
+                           </children>
+                        </VBox>
                      </children>
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
